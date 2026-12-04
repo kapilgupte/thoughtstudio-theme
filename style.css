@@ -1,0 +1,47 @@
+/*
+Theme Name: ThoughtStudio
+Description: Lightweight lavender and white theme for ThoughtStudio by Himani. No page builder needed.
+Version: 1.0.0
+Text Domain: thoughtstudio
+*/
+:root{--lav:#F3EEFB;--lav2:#E6DCF6;--violet:#5B3E96;--violet-d:#3F2A6E;--plum:#2B2236;--muted:#6B6078;--white:#fff;--wa:#25D366;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--plum);background:#fff}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;color:var(--violet-d);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.25rem}
+a{color:var(--violet)}img{max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}.alt{background:var(--lav)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--violet);font-weight:700;margin-bottom:.6em}
+.btn{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600;border:2px solid var(--violet)}
+.btn:hover{background:var(--violet-d)}.btn.ghost{background:transparent;color:var(--violet)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#073b1a}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--lav2)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{font-family:Georgia,serif;font-weight:700;color:var(--violet-d);text-decoration:none;font-size:1.15rem}
+.nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--plum);font-size:.95rem}
+.nav .btn{padding:9px 18px;color:#073b1a}
+.hero{background:linear-gradient(180deg,var(--lav),#fff);padding:84px 0 70px}.hero p{max-width:640px;font-size:1.12rem}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{background:#fff;border:1px solid var(--lav2);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.card .fmt{color:var(--muted);font-size:.92rem;margin:.2em 0 1em}.card ul{padding-left:1.1em;margin:0 0 1.2em}.card .btn{margin-top:auto;text-align:center}
+.tag{display:inline-block;background:var(--lav);color:var(--violet);font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:10px;align-self:flex-start}
+.soon{opacity:.92}.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--lav2)}
+.steps li:before{content:counter(s);display:block;font:700 1.6rem Georgia,serif;color:var(--violet);margin-bottom:6px}
+.center{text-align:center}.sub{color:var(--muted)}
+details{background:#fff;border:1px solid var(--lav2);border-radius:14px;padding:14px 20px;margin-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--violet-d)}
+.band{background:var(--violet-d);color:#fff;text-align:center}.band h2{color:#fff}
+.ftr{background:var(--plum);color:#d9d0e6;padding:36px 0;font-size:.92rem}.ftr a{color:#fff}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#073b1a;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.ws{border-left:4px solid var(--violet);background:#fff;padding:14px 18px;border-radius:10px;margin-bottom:12px}
+.start{max-width:520px;margin:0 auto;padding:36px 20px;text-align:center}.start .btn{display:block;margin:12px 0}.start .opt{background:#fff;border:1px solid var(--lav2);border-radius:var(--r);padding:18px;margin:14px 0;text-align:left}.start .opt p{margin:.2em 0 .8em;color:var(--muted);font-size:.95rem}
+.post{margin-bottom:28px}.entry img{border-radius:12px}
+@media(max-width:700px){section{padding:44px 0}.nav a:not(.btn){display:none}.wa-float{display:none}.mbar{display:flex}}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--lav2);padding:10px;gap:10px}
+.mbar a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:999px}
+.mbar .a{background:var(--wa);color:#073b1a}.mbar .b{background:var(--lav);color:var(--violet-d)}
+body{padding-bottom:0}@media(max-width:700px){body{padding-bottom:64px}}
+.nav .btn{white-space:nowrap}
+@media(max-width:700px){.brand{font-size:1rem;line-height:1.2}.brand span{display:block}.nav .btn{padding:8px 14px;font-size:.85rem}.hdr .wrap{min-height:60px}}
