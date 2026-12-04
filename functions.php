@@ -82,3 +82,28 @@ add_action( 'wp_head', function(){
 		echo '<meta name="description" content="' . esc_attr( ts_home_desc() ) . '">' . "\n";
 	}
 }, 1 );
+
+/* Page descriptions for inner pages */
+add_filter( 'rank_math/frontend/description', function( $d ){
+	$map = array(
+		'about-us'     => 'Meet Himani Gupte, Parent-Child Relationship Consultant, Parenting Educator and Behaviour Therapist. Her approach to understanding children and building emotionally healthy families.',
+		'contact-us'   => 'Message Himani on WhatsApp or email to ask about online group sessions, free workshops and one-to-one parenting consultations.',
+		'blog-standard'=> 'Practical, science-backed notes for parents on behaviour, emotions, ADHD, screen time and connection, by Himani Gupte.',
+	);
+	if ( is_page() || is_home() ) { $slug = is_home() ? 'blog-standard' : get_post_field( 'post_name', get_queried_object_id() ); if ( isset( $map[ $slug ] ) ) return $map[ $slug ]; }
+	return $d;
+}, 98 );
+/* Keep redirected and link-only pages out of the sitemap */
+add_filter( 'rank_math/sitemap/entry', function( $url, $type, $object ){
+	$skip = array( 'multiple-intelligence-test', 'our-services', 'start', 'consultation', 'shop', 'contacts' );
+	if ( $type === 'post' && is_object( $object ) && in_array( $object->post_name, $skip, true ) ) return false;
+	return $url;
+}, 10, 3 );
+
+/* Basic security headers */
+add_action( 'send_headers', function(){
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+} );
