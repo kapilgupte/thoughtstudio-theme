@@ -70,3 +70,15 @@ function ts_upcoming_workshops() {
 	return get_posts( array( 'post_type' => 'ts_workshop', 'numberposts' => 6, 'meta_key' => 'ts_date', 'orderby' => 'meta_value', 'order' => 'ASC',
 		'meta_query' => array( array( 'key' => 'ts_date', 'value' => current_time( 'Y-m-d' ), 'compare' => '>=', 'type' => 'DATE' ) ) ) );
 }
+
+/* Homepage title and meta description (override old SEO plugin values) */
+function ts_home_title(){ return 'Parenting Guidance, Online Group Sessions & 1:1 Consultation | ThoughtStudio by Himani'; }
+function ts_home_desc(){ return 'Online group sessions and one-to-one consultations for parents of children 0-8, teenagers, and parents-to-be. Practical, science-backed parenting support from Himani Gupte, Parent-Child Relationship Consultant.'; }
+add_filter( 'pre_get_document_title', function( $t ){ return is_front_page() ? ts_home_title() : $t; }, 99 );
+add_filter( 'rank_math/frontend/title', function( $t ){ return is_front_page() ? ts_home_title() : $t; }, 99 );
+add_filter( 'rank_math/frontend/description', function( $d ){ return is_front_page() ? ts_home_desc() : $d; }, 99 );
+add_action( 'wp_head', function(){
+	if ( is_front_page() && ! defined( 'RANK_MATH_VERSION' ) ) {
+		echo '<meta name="description" content="' . esc_attr( ts_home_desc() ) . '">' . "\n";
+	}
+}, 1 );
