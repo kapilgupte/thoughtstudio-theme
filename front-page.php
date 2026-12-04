@@ -68,11 +68,14 @@
 <div class="card"><h3>Grow</h3><p>Build emotional skills and stronger relationships over time.</p></div>
 </div></div></section>
 
-<section class="alt"><div class="wrap">
+<section class="alt"><div class="wrap meet">
+<div class="meet-text">
 <div class="eyebrow">Meet Himani Gupte</div><h2>To raise children differently, we must build adults differently.</h2>
 <p><strong>Parent&ndash;Child Relationship Consultant &middot; Parenting Educator &middot; Behaviour Therapist</strong></p>
 <p>I'm Himani, founder of ThoughtStudio by Himani. With training in child psychology, CBT, emotional intelligence, adolescent counselling and art therapy, I help parents look beyond everyday parenting challenges and understand what is happening beneath the surface. I don't believe in giving parents another set of rules to follow. I believe in changing the perspective through which we see our children, ourselves and our relationships.</p>
 <a class="btn ghost" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">Read my full story</a>
+</div>
+<div class="meet-video"><video class="intro" controls preload="metadata" playsinline src="<?php echo esc_url( content_url( '/uploads/2025/01/WhatsApp-Video-2025-01-23-at-8.22.58-PM.mp4#t=0.5' ) ); ?>"></video><p class="sub">A short hello from Himani</p></div>
 </div></section>
 
 <section><div class="wrap">
