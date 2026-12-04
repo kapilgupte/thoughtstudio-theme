@@ -94,11 +94,12 @@ add_filter( 'rank_math/frontend/description', function( $d ){
 	return $d;
 }, 98 );
 /* Keep redirected and link-only pages out of the sitemap */
-add_filter( 'rank_math/sitemap/entry', function( $url, $type, $object ){
+add_filter( 'rank_math/sitemap/entry', function( $url ){
 	$skip = array( 'multiple-intelligence-test', 'our-services', 'start', 'consultation', 'shop', 'contacts' );
-	if ( $type === 'post' && is_object( $object ) && in_array( $object->post_name, $skip, true ) ) return false;
-	return $url;
-}, 10, 3 );
+	$loc  = is_array( $url ) && isset( $url['loc'] ) ? trim( wp_parse_url( $url['loc'], PHP_URL_PATH ), '/' ) : '';
+	return in_array( $loc, $skip, true ) ? false : $url;
+}, 10, 1 );
+add_filter( 'rank_math/sitemap/enable_caching', '__return_false' );
 
 /* Basic security headers */
 add_action( 'send_headers', function(){
