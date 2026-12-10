@@ -108,3 +108,12 @@ add_action( 'send_headers', function(){
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
 } );
+
+/* Create the Privacy Policy page once (content comes from page-privacy-policy.php) */
+add_action( 'init', function(){
+	if ( get_option( 'ts_setup_v2' ) ) return;
+	if ( ! get_page_by_path( 'privacy-policy' ) ) {
+		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Privacy Policy', 'post_name' => 'privacy-policy', 'post_content' => ' ' ) );
+	}
+	update_option( 'ts_setup_v2', 1 );
+}, 20 );
